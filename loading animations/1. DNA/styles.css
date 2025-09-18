@@ -1,0 +1,51 @@
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  background: #202020;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.loader {
+  min-height: 125px;
+  width: 500px;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.unit {
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  box-shadow: 0 0 10px 0px rgba(0, 0, 0, 0.514);
+}
+.unit::before {
+  content: "";
+  width: 50px;
+  transform: rotateY(55deg);
+  height: 2px;
+  box-shadow: 0 0 10px 0px rgba(0, 0, 0, 0.514);
+  background: linear-gradient(90deg, transparent, white, transparent);
+  position: absolute;
+  top: 0;
+  left: -15px;
+}
+.unit::after {
+  content: "";
+  width: 50px;
+  transform: rotateY(-55deg);
+  height: 2px;
+  box-shadow: 0 0 10px 0px rgba(0, 0, 0, 0.514);
+  background: linear-gradient(90deg, transparent, white, transparent);
+  position: absolute;
+  bottom: 0;
+  left: -15px;
+}

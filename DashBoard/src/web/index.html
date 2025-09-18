@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- +SVG Filters -->
+    <svg
+      id="Layer_2"
+      data-name="Layer 2"
+      xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      viewBox="0 0 513 513"
+    >
+      <defs>
+        <filter id="AI_Turbulence_3" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence baseFrequency="0.05" numOctaves="8" result="turb" />
+          <feComposite in="turb" in2="SourceAlpha" operator="in" />
+        </filter>
+        <filter id="AI_GaussianBlur_7">
+          <feGaussianBlur stdDeviation="40" />
+        </filter>
+        <filter
+          id="AI_BevelShadow_1"
+          x="-20%"
+          y="-20%"
+          width="140%"
+          height="140%"
+        >
+          <feGaussianBlur in="SourceAlpha" result="blur" stdDeviation="4" />
+          <feOffset dx="4" dy="4" in="blur" result="offsetBlur" />
+          <feSpecularLighting
+            in="blur"
+            result="specOut"
+            specularConstant="1"
+            specularExponent="10"
+            surfaceScale="5"
+          >
+            <fePointLight x="-5000" y="-10000" z="-20000" />
+          </feSpecularLighting>
+          <feComposite
+            in="specOut"
+            in2="SourceAlpha"
+            operator="in"
+            result="specOut"
+          />
+          <feComposite
+            in="SourceGraphic"
+            in2="specOut"
+            k1="0"
+            k2="1"
+            k3="1"
+            k4="0"
+            operator="arithmetic"
+            result="litPaint"
+          />
+          <feMerge>
+            <feMergeNode in="offsetBlur" />
+            <feMergeNode in="litPaint" />
+          </feMerge>
+        </filter>
+      </defs>
+    </svg>
+    <!-- +NavBar setup -->
+    <nav>
+      <!-- ++Nav sections -->
+      <div class="nav-links-cont" id="nav-links-cont">
+        <i class="nav-links-toggler" id="nav-links-toggler">🔗</i>
+      </div>
+      <div class="time-cont">
+        <p class="time" id="time"></p>
+      </div>
+      <div class="icons2" id="icons2">
+        <i class="calculator-toggler" id="calculator-toggler">🧮</i>
+      </div>
+    </nav>
+    <!-- +navlinks -->
+    <ul class="nav-links" id="nav-links"></ul>
+    <!-- +Clock -->
+    <div class="detailed-time">
+      <div class="clock">
+        <div class="dial">
+          <p class="date" id="date">lkjlkj</p>
+          <div class="units"></div>
+          <div class="minutes clock-hands" id="minutes"></div>
+          <div class="seconds clock-hands" id="seconds"></div>
+          <div class="hours clock-hands" id="hours"></div>
+        </div>
+      </div>
+    </div>
+    <!-- +calculator -->
+    <div class="calculator calculator-shown" id="calculator">
+      <input type="text" class="calculator-screen" id="calculator-screen" />
+      <div class="calc-buttons" id="calc-buttons"></div>
+      <p class="his-arrow">&curvearrowright;</p>
+      <div class="history" id="history"></div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,289 @@
+@import url(./css/satoshi.css);
+/* boilerplate code */
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+}
+/* variabels */
+:root {
+  --bg: rgba(46, 46, 46, 0.63);
+  --text: white;
+  --accent: rgb(0, 89, 255);
+  --hover-bg: rgba(255, 255, 255, 0.055);
+}
+/* body */
+body {
+  background: url(./bg.png);
+  background-size: cover;
+  background-position: center;
+  color: white;
+  overflow: hidden;
+  background-attachment: fixed;
+  font-family: Satoshi-Variable;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+/* nav setup */
+nav {
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  backdrop-filter: blur(10px);
+  background: var(--bg);
+  z-index: 3;
+}
+svg {
+  display: none;
+}
+.time {
+  z-index: 3;
+  margin: auto;
+  font-family: Satoshi-Variable;
+  font-weight: 600;
+  cursor: pointer;
+  padding-inline: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.2s;
+  border-radius: 10px;
+}
+.glass {
+  backdrop-filter: url(#AI_GaussianBlur_7);
+}
+.time:hover {
+  background: var(--hover-bg);
+}
+.nav-links-cont {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.nav-links {
+  backdrop-filter: url(#AI_GaussianBlur_7);
+  z-index: 2;
+  list-style: none;
+  position: fixed;
+  top: 30px;
+  left: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  width: 200px;
+  background: var(--bg);
+  border: 2px solid rgba(255, 255, 255, 0.034);
+  box-shadow: 0 0 10px black;
+  transition: all 0.4s cubic-bezier(1, 0.01, 0.62, 1);
+  transform-origin: 0 0;
+  transform: rotateY(180deg) translateX(10px);
+}
+.shown-nav-links {
+  transform: rotateY(0deg);
+}
+.nav-links li {
+  border-radius: 10px;
+  font-family: sans-serif;
+  font-weight: 300;
+  cursor: pointer;
+  padding: 10px;
+  transition: background 0.2s;
+}
+.nav-links li:hover {
+  background: var(--hover-bg);
+}
+i {
+  cursor: pointer;
+  font-family: Satoshi-Variable;
+  padding-inline: 10px;
+  border-radius: 50px;
+}
+i:hover {
+  background: var(--hover-bg);
+}
+.detailed-time {
+  z-index: 2;
+  position: fixed;
+  top: 30px;
+  transition: all 0.4s cubic-bezier(1, 0.01, 0.62, 1);
+  max-width: 400px;
+  transform: translateY(-20%) rotateX(-90deg);
+  transform-origin: 50% 0px;
+}
+.detailed-time-shown {
+  opacity: 1;
+  transform: translateY(0px);
+}
+.clock {
+  backdrop-filter: url(#AI_GaussianBlur_7);
+  width: 300px;
+  border-radius: 30px;
+  padding: 10px;
+  background: rgba(46, 46, 46, 0.63);
+  border: 2px solid rgba(255, 255, 255, 0.034);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.452);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dial {
+  width: 300px;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  position: relative;
+}
+.units {
+  width: 300px;
+  min-height: 300px;
+  position: relative;
+}
+.unit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  rotate: var(--unit-rotate);
+}
+.unit::before {
+  content: "";
+  width: clamp(20px, 5vw, 40px);
+  height: 10px;
+  margin: 10px;
+  background: rgb(189, 189, 189);
+  border-radius: 10px;
+  box-shadow: 0 0 5px 0px black;
+}
+.clock-hands {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 1s linear;
+}
+.seconds::before {
+  content: "";
+  width: 230px;
+  height: 3px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, transparent 30%, black 70%);
+}
+.minutes::before {
+  content: "";
+  width: 180px;
+  height: 6px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, transparent 30%, black 70%);
+}
+.hours::before {
+  content: "";
+  width: 140px;
+  height: 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, transparent 30%, black 70%);
+}
+.date {
+  position: absolute;
+  height: 30px;
+  padding-inline: 10px;
+  bottom: 25%;
+  right: 25%;
+  background: var(--hover-bg);
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.icons2 {
+  display: flex;
+  justify-content: end;
+}
+.calculator {
+  max-width: 400px;
+  z-index: 2;
+  position: fixed;
+  top: 30px;
+  right: 10px;
+  backdrop-filter: url(#AI_GaussianBlur_7);
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(46, 46, 46, 0.63);
+  border: 2px solid rgba(46, 46, 46, 0.63);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.308);
+  transition: all 0.4s cubic-bezier(1, 0.01, 0.62, 1);
+  transform: rotateY(-130deg) translateX(-30px);
+  transform-origin: 100% 50%;
+}
+.calculator-shown {
+  transform: rotateY(0deg) translateX(0px);
+}
+.calculator-screen {
+  background: transparent;
+  border: none;
+  justify-content: center;
+  color: white;
+  align-items: center;
+  font-size: xx-large;
+  height: 100px;
+  width: 100%;
+}
+.calculator-screen:focus {
+  outline: none;
+}
+.calc-buttons {
+  padding-block: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 10px;
+}
+.calc-buttons > button {
+  padding: 15px;
+  border-radius: 2000px;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+.calc-buttons > button:hover {
+  scale: 1.1;
+  background: var(--hover-bg);
+}
+.calc-buttons > button:active {
+  scale: 0.8;
+}
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: 100px;
+  overflow-y: scroll;
+}
+.history-item {
+  background: var(--hover-bg);
+  border-radius: 10px;
+  padding-inline: 10px;
+  width: fit-content;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.308);
+}
+.his-arrow {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--hover-bg);
+  border-radius: 10px;
+}

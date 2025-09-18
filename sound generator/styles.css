@@ -1,0 +1,96 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+  min-height: 100vh;
+  background: rgb(31, 31, 31);
+  color: white;
+}
+canvas {
+  border-radius: 10px;
+  margin: 10px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.096);
+  box-shadow: 0 0 10px 0px rgba(0, 0, 0, 0.301);
+}
+.fre-1,
+.fre-2,
+.fre-3,
+.fre-4,
+.fre-5,
+.fre-6 {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-block: 5px;
+}
+.fre-1 label,
+.fre-2 label,
+.fre-3 label,
+.fre-4 label,
+.fre-5 label,
+.fre-6 label {
+  font-size: x-large;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  margin-inline: 10px;
+  padding-left: 10px;
+  border-radius: 10px;
+  background: rgb(85, 85, 85);
+  color: white;
+  box-shadow: 0 0 10px 0px black;
+  border: 1px solid rgba(128, 128, 128, 0.459);
+}
+input[type="checkbox"] {
+  appearance: none;
+  width: 30px;
+  border-radius: 10px;
+  background: grey;
+  aspect-ratio: 1;
+  position: relative;
+  box-shadow: 0 0 10px 0px black;
+  border: 1px solid rgba(128, 128, 128, 0.459);
+}
+input[type="checkbox"]:checked {
+  content: "";
+  background: purple;
+}
+input[type="checkbox"]:checked::before {
+  content: "✔️";
+  background: white;
+  width: 20px;
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  border-radius: 10px;
+}
+input[type="number"] {
+  font-size: xx-large;
+  width: 100px;
+  border: none;
+  border-radius: 0 10px 10px 0;
+  border-left: 2px solid black;
+  background: grey;
+}
+select {
+  font-size: xx-large;
+  width: 100px;
+  border-radius: 0 10px 10px 0;
+  border-left: 2px solid black;
+  background: grey;
+}

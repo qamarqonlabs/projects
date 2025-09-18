@@ -1,0 +1,346 @@
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  background: linear-gradient(90deg, rgb(107, 0, 0) 50%, rgb(0, 0, 131) 50%);
+  background-size: 200% 100%;
+  background-position-x: 0%;
+  transition: all 0.4s;
+  min-height: 100vh;
+  color: white;
+  display: flex;
+  gap: 20px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 100vw;
+  padding: 10px;
+}
+.nav-name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0000005b;
+  padding: 10px;
+  backdrop-filter: blur(10px);
+  margin: 10px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.267);
+  animation: popStill 8s, popup 1s 8s cubic-bezier(0.075, 0.82, 0.165, 1);
+  border: 1px solid grey;
+  height: 30px;
+  height: 100%;
+}
+.nav-name > * {
+  background: purple;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.try {
+  height: 100%;
+  animation: popStill 8s, popup 1s 8s cubic-bezier(0.075, 0.82, 0.165, 1);
+  display: flex;
+  backdrop-filter: blur(10px);
+  justify-content: center;
+  align-items: center;
+  background: #0000005b;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.267);
+  border: 1px solid grey;
+  font-size: 1rem;
+}
+
+.game-box {
+  width: 500px;
+  aspect-ratio: 1;
+  background: url(./SVG/board.svg);
+  border-radius: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  padding: 25px;
+  animation: popStill 8s, popup 1s 8s cubic-bezier(0.075, 0.82, 0.165, 1);
+  gap: 50px;
+  box-shadow: 0 0 10px 10px rgba(0, 0, 0, 0.473);
+}
+@keyframes popStill {
+  0% {
+    scale: 0;
+  }
+  100% {
+    scale: 0;
+  }
+}
+@keyframes popup {
+  0% {
+    scale: 0;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.box {
+  background: url(./SVG/box.svg);
+  border-radius: 20px;
+  transition: all 0.1s ease;
+  cursor: grab;
+}
+.box:hover {
+  scale: 1.1;
+}
+.box:active {
+  cursor: grabbing;
+  scale: 0.9;
+}
+.red {
+  background: url(./SVG/cross.svg);
+  background-size: 100% 100%;
+  position: relative;
+  cursor: no-drop;
+}
+.red::before {
+  width: 100px;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: red;
+  position: absolute;
+  rotate: 45deg;
+}
+.blue {
+  background: url(./SVG/circle_1.svg);
+  cursor: no-drop;
+}
+.win-window {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+  background: #0000006e;
+  backdrop-filter: blur(20px);
+}
+.win-window-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: max-content;
+  gap: 10px;
+  box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.219);
+  padding: 20px;
+  border-radius: 20px;
+  border: 2px solid rgba(27, 95, 173, 0.377);
+  backdrop-filter: blur(20px);
+}
+.win-window > * > * {
+  width: 50vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: xx-large;
+}
+.win-window button {
+  border: 0;
+}
+.try {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 10px;
+  gap: 10px;
+}
+.try > p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: xx-large;
+  border-radius: 10px;
+}
+.try > p:nth-child(1) {
+  background: rgba(255, 0, 0, 0.356);
+  height: 100%;
+  width: 100%;
+}
+.try > p:nth-child(2) {
+  background: rgba(0, 0, 255, 0.452);
+  height: 100%;
+  width: 100%;
+}
+.win-window-center > button {
+  transition: all 0.4s;
+}
+.win-window-center > button:hover {
+  scale: 1.1;
+}
+.win-window-center > button:active {
+  scale: 0.9;
+}
+/* intro screen animation */
+.intro {
+  width: 100vw;
+  height: 0vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: linear-gradient(
+    rgba(128, 0, 128, 0.637),
+    rgba(255, 255, 255, 0.555)
+  );
+  backdrop-filter: blur(40px);
+  z-index: -100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  animation: bg 1s cubic-bezier(1, 0.05, 0.36, 0.99),
+    bgStill 6s 1s cubic-bezier(1, 0.05, 0.36, 0.99),
+    bgGone 1s 7s cubic-bezier(1, 0.05, 0.36, 0.99);
+  overflow: hidden;
+}
+@keyframes bg {
+  0% {
+    height: 0vh;
+    z-index: 100;
+  }
+  100% {
+    height: 100vh;
+    z-index: 100;
+  }
+}
+@keyframes bgStill {
+  0% {
+    height: 100vh;
+    z-index: 100;
+  }
+  100% {
+    height: 100vh;
+    z-index: 100;
+  }
+}
+@keyframes bgGone {
+  0% {
+    height: 100vh;
+    z-index: 100;
+  }
+  100% {
+    height: 0vh;
+    z-index: 100;
+  }
+}
+/* Heading animation */
+.welcome-heading {
+  font-size: 60px;
+  height: 0px;
+  overflow: hidden;
+  animation: headingIn 1s 1s cubic-bezier(1, 0.05, 0.36, 0.99),
+    headingStill 1s 2s cubic-bezier(1, 0.05, 0.36, 0.99),
+    headingOut 1s 3s cubic-bezier(1, 0.05, 0.36, 0.99);
+}
+@keyframes headingIn {
+  0% {
+    height: 0px;
+  }
+  100% {
+    height: 100px;
+  }
+}
+@keyframes headingStill {
+  0% {
+    height: 100px;
+  }
+  100% {
+    height: 100px;
+  }
+}
+@keyframes headingOut {
+  0% {
+    height: 100px;
+  }
+  100% {
+    height: 0px;
+  }
+}
+/* intro text animation */
+.welcome-text {
+  font-size: 60px;
+  height: 0px;
+  overflow: hidden;
+  animation: textIn 1s 4s cubic-bezier(1, 0.05, 0.36, 0.99),
+    textStill 1s 5s cubic-bezier(1, 0.05, 0.36, 0.99),
+    textOut 1s 6s cubic-bezier(1, 0.05, 0.36, 0.99);
+}
+@keyframes textIn {
+  0% {
+    height: 0px;
+  }
+  100% {
+    height: 100px;
+  }
+}
+@keyframes textStill {
+  0% {
+    height: 100px;
+  }
+  100% {
+    height: 100px;
+  }
+}
+@keyframes textOut {
+  0% {
+    height: 100px;
+  }
+  100% {
+    height: 0px;
+  }
+}
+.time {
+  width: 500px;
+  height: 100px;
+  background: grey;
+  border-radius: 20px;
+  box-shadow: 0 0 10px 2px black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: popStill 8s, popup 1s 8s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+.restart-btn {
+  padding: 10px;
+  border-radius: 100px;
+  font-size: xx-large;
+  background: purple;
+  margin: 15px;
+  border: 0;
+  transition: scale 0.4s cubic-bezier(0.075, 0.82, 0.165, 1);
+  cursor: pointer;
+  box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.603);
+}
+.restart-btn:hover {
+  scale: 1.1;
+}
+.restart-btn:active {
+  scale: 0.9;
+}
